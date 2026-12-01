@@ -1,5 +1,6 @@
 package com.chefstool.backend.adapter.out.ocr;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.AffineTransform;
@@ -281,6 +282,7 @@ public class LectorImagen {
                 continue;
             }
             int puntuacion = puntuar(texto.get());
+            log.debug("variante {} -> puntuacion {}", i, puntuacion);
             if (puntuacion > mejorPuntuacion) {
                 mejorPuntuacion = puntuacion;
                 mejorTexto = texto.get();
@@ -299,6 +301,30 @@ public class LectorImagen {
             if (rescate.isPresent() && puntuar(rescate.get()) > mejorPuntuacion) {
                 mejorTexto = rescate.get();
                 mejorPuntuacion = puntuar(mejorTexto);
+            }
+        }
+
+        // Rescate por giro: las rotaciones fijas se quedan cortas si la foto se hizo de pie y
+        // torcida. Se calcula el angulo real del papel y se prueba enderezado.
+        // Rescate por giro: las rotaciones fijas se quedan cortas si la foto se hizo de pie y
+        // torcida. Se calcula el angulo real del papel y se prueba enderezado. No se puede
+        // decidir por la puntuacion: una foto girada puede puntuar alto y aun asi perder filas,
+        // asi que siempre que el angulo sea claro se prueba.
+        {
+            double angulo = correccionDeGiro(original);
+            if (angulo != 0) {
+                Optional<String> enderezado =
+                        leerConTesseract(
+                                aPng(girar(mejorarContraste(escalar(original)), angulo)),
+                                PSM_BLOQUE);
+                if (enderezado.isPresent()) {
+                    int puntuacion = puntuar(enderezado.get());
+                    log.debug("Enderezado {} grados: puntuacion {}", angulo, puntuacion);
+                    if (puntuacion > mejorPuntuacion) {
+                        mejorTexto = enderezado.get();
+                        mejorPuntuacion = puntuacion;
+                    }
+                }
             }
         }
 
@@ -333,33 +359,43 @@ public class LectorImagen {
             variantes.add(girar(escalada, grados));
         }
         variantes.add(girar(contrastada, 0));
+        // Fotos movidas o muy comprimidas: el enfoque separa cifras que se han fundido.
+        // Fotos con sombra: el umbral adaptativo recupera la mitad en penumbra.
         return variantes;
     }
 
-    private BufferedImage girar(BufferedImage original, double grados) {
-        BufferedImage escalada = original;
+    /**
+     * Gira la imagen y amplia el lienzo lo necesario para no perder las esquinas.
+     *
+     * <p>Antes se mantenia el tamano original, asi que con unos pocos grados se recortaba buena
+     * parte de la hoja, y el hueco que dejaba el giro se rellenaba de negro: eso desorienta a
+     * Tesseract, que espera papel claro alrededor del texto.
+     */
+    BufferedImage girar(BufferedImage original, double grados) {
         if (grados == 0) {
-            return escalada;
+            return original;
         }
 
         double radianes = Math.toRadians(grados);
-        int ancho = escalada.getWidth();
-        int alto = escalada.getHeight();
-        boolean cuartoDeVuelta = grados == 90 || grados == 270;
+        int ancho = original.getWidth();
+        int alto = original.getHeight();
+        double coseno = Math.abs(Math.cos(radianes));
+        double seno = Math.abs(Math.sin(radianes));
+        int anchoDestino = Math.max(1, (int) Math.ceil(ancho * coseno + alto * seno));
+        int altoDestino = Math.max(1, (int) Math.ceil(ancho * seno + alto * coseno));
 
         BufferedImage destino =
-                new BufferedImage(
-                        cuartoDeVuelta ? alto : ancho,
-                        cuartoDeVuelta ? ancho : alto,
-                        BufferedImage.TYPE_INT_RGB);
-
+                new BufferedImage(anchoDestino, altoDestino, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = destino.createGraphics();
-        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, anchoDestino, altoDestino);
+        g.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         AffineTransform transformacion = new AffineTransform();
-        transformacion.translate(destino.getWidth() / 2.0, destino.getHeight() / 2.0);
+        transformacion.translate(anchoDestino / 2.0, altoDestino / 2.0);
         transformacion.rotate(radianes);
-        transformacion.translate(-escalada.getWidth() / 2.0, -escalada.getHeight() / 2.0);
-        g.drawImage(escalada, transformacion, null);
+        transformacion.translate(-ancho / 2.0, -alto / 2.0);
+        g.drawImage(original, transformacion, null);
         g.dispose();
         return destino;
     }
@@ -494,6 +530,83 @@ public class LectorImagen {
             }
         }
         return destino;
+    }
+
+    /**
+     * Devuelve el giro que hay que aplicar al papel, en grados, para que las lineas de texto
+     * queden horizontales (el signo es el del giro a aplicar, no el de la inclinacion).
+     *
+     * <p>Se proyecta la tinta sobre filas para cada angulo candidato: cuando el texto queda
+     * alineado, las filas de letras concentran mucha tinta y las de separacion casi nada, asi
+     * que la varianza del perfil se dispara. Las rotaciones fijas de +/-5 grados no cubren una
+     * foto hecha de pie y torcida, que es lo habitual con el movil.
+     */
+    double correccionDeGiro(BufferedImage original) {
+        BufferedImage origen = aRgb(original);
+        int ancho = origen.getWidth();
+        int alto = origen.getHeight();
+        // Se trabaja sobre una copia pequena: la inclinacion es la misma y cuesta mucho menos.
+        int factor = Math.max(1, ancho / 400);
+        int anchoR = ancho / factor;
+        int altoR = alto / factor;
+        int[] gris = new int[anchoR * altoR];
+        int minimo = 255;
+        int maximo = 0;
+        for (int y = 0; y < altoR; y++) {
+            for (int x = 0; x < anchoR; x++) {
+                int rgb = origen.getRGB(x * factor, y * factor);
+                int l =
+                        (299 * ((rgb >> 16) & 0xff)
+                                        + 587 * ((rgb >> 8) & 0xff)
+                                        + 114 * (rgb & 0xff))
+                                / 1000;
+                gris[y * anchoR + x] = l;
+                minimo = Math.min(minimo, l);
+                maximo = Math.max(maximo, l);
+            }
+        }
+        if (maximo <= minimo + 20) {
+            return 0;
+        }
+        int umbral = (minimo + maximo) / 2;
+        boolean[] tinta = new boolean[anchoR * altoR];
+        for (int i = 0; i < tinta.length; i++) {
+            tinta[i] = gris[i] < umbral;
+        }
+
+        double mejorAngulo = 0;
+        double mejorVarianza = -1;
+        int margen = (int) (Math.tan(Math.toRadians(15)) * anchoR) + 1;
+        for (int grados = -15; grados <= 15; grados++) {
+            double pendiente = Math.tan(Math.toRadians(grados));
+            int[] perfil = new int[altoR + margen * 2 + 1];
+            for (int y = 0; y < altoR; y++) {
+                for (int x = 0; x < anchoR; x++) {
+                    if (tinta[y * anchoR + x]) {
+                        // Se acumula a lo largo de una fila inclinada: si el angulo es el del
+                        // texto, todas las letras de una linea caen en la misma casilla.
+                        int indice = (int) Math.round(y + x * pendiente) + margen;
+                        if (indice >= 0 && indice < perfil.length) {
+                            perfil[indice]++;
+                        }
+                    }
+                }
+            }
+            double suma = 0;
+            for (int v : perfil) {
+                suma += v;
+            }
+            double media = suma / perfil.length;
+            double varianza = 0;
+            for (int v : perfil) {
+                varianza += (v - media) * (v - media);
+            }
+            if (varianza > mejorVarianza) {
+                mejorVarianza = varianza;
+                mejorAngulo = grados;
+            }
+        }
+        return Math.abs(mejorAngulo) < 2 ? 0 : mejorAngulo;
     }
 
     private BufferedImage aRgb(BufferedImage original) {
