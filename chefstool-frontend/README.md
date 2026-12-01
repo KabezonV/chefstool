@@ -57,11 +57,22 @@ texto sobre superficie cumplen contraste AA (≥ 4,5:1).
 Ambas se sirven desde el propio paquete (`@fontsource-variable/*`), no desde una
 CDN, para que la PWA siga funcionando sin conexión.
 
-### Símbolo
+### Símbolo e iconos
 
 `src/components/ui/marca.jsx` dibuja el plato como gráfico circular y la porción
-separada (la merma). El mismo trazado se repite en `public/favicon.svg` y en los
-iconos PNG de la PWA; los tres deben cambiar juntos.
+separada (la merma). El mismo trazado se repite en los iconos de `public/`:
+
+| Fichero | Uso |
+| --- | --- |
+| `favicon.svg` | Pestaña del navegador (vectorial) |
+| `icono-192.png`, `icono-512.png` | PWA, `purpose: any` |
+| `icono-1024.png` | Alta resolución y tiendas de aplicaciones |
+| `icono-maskable-512.png` | Android, `purpose: maskable` (a sangre, símbolo en la zona segura) |
+| `apple-touch-icon.png` | iOS (a sangre: el sistema aplica su propio redondeo) |
+
+Los tres primeros llevan esquinas redondeadas; los dos últimos van a sangre
+porque el sistema operativo recorta la forma. Si cambia el símbolo, hay que
+regenerarlos todos junto con `marca.jsx`.
 
 El tema claro/oscuro se elige con la clase `.dark` en `<html>` (`src/lib/tema.jsx`).
 El script de `index.html` la aplica antes del primer pintado para evitar destellos.
