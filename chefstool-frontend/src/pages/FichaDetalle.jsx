@@ -211,7 +211,7 @@ export default function FichaDetalle() {
           Fichas técnicas
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="mt-2 min-w-0 break-words text-xl font-semibold tracking-tight">{ficha.nombre}</h1>
+          <h1 className="mt-2 min-w-0 break-words text-2xl font-semibold tracking-tight sm:text-3xl">{ficha.nombre}</h1>
           <Button variant="outline" size="sm" onClick={descargarPdf} disabled={descargandoPdf}>
             <FileDown className="size-4" />
             {descargandoPdf ? 'Generando…' : 'PDF'}

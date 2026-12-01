@@ -65,7 +65,7 @@ export default function ProductoDetalle() {
           Productos
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="min-w-0 break-words text-xl font-semibold tracking-tight">{datos.nombre}</h1>
+          <h1 className="min-w-0 break-words text-2xl font-semibold tracking-tight sm:text-3xl">{datos.nombre}</h1>
           <Badge>unidad base: {datos.unidadBase}</Badge>
         </div>
       </div>

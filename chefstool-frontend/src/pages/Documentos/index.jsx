@@ -83,7 +83,7 @@ export default function Documentos() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Documentos</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Documentos</h1>
           <p className="mt-1 text-sm text-muted">
             Albaranes y facturas: desde la foto hasta la compra confirmada.
           </p>

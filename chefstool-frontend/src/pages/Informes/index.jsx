@@ -54,7 +54,7 @@ export default function Informes() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Informes</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Informes</h1>
         <p className="mt-1 text-sm text-muted">
           Evolución del gasto y oportunidades de ahorro.
         </p>
@@ -64,7 +64,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Gasto total</p>
-            <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
+            <p className="mt-1 font-display text-4xl font-semibold tracking-tight">
               {moneda(panel.gastoTotal)}
             </p>
             <p className="mt-1 text-xs text-muted">
@@ -75,7 +75,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Gasto del mes</p>
-            <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
+            <p className="mt-1 font-display text-4xl font-semibold tracking-tight">
               {moneda(panel.kpis.gastoMes)}
             </p>
             <p className="mt-1 text-xs text-muted">
@@ -86,7 +86,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Ahorro potencial estimado</p>
-            <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-success">
+            <p className="mt-1 font-display text-4xl font-semibold tracking-tight text-success">
               {moneda(panel.ahorroPotencial)}
             </p>
             <p className="mt-1 text-xs text-muted">

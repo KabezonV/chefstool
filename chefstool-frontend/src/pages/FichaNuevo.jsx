@@ -58,7 +58,7 @@ export default function FichaNuevo() {
           <ArrowLeft className="size-4" />
           Fichas técnicas
         </Link>
-        <h1 className="mt-2 text-xl font-semibold tracking-tight">Nueva ficha técnica</h1>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Nueva ficha técnica</h1>
         <p className="mt-1 text-sm text-muted">
           Crea la ficha y después añade los ingredientes con sus cantidades.
         </p>

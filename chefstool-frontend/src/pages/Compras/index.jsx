@@ -137,7 +137,7 @@ export default function Compras() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Compras</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Compras</h1>
         <p className="mt-1 text-sm text-muted">
           Compras confirmadas a partir de tus albaranes.
         </p>

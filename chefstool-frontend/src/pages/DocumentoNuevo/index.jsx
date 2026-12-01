@@ -97,7 +97,7 @@ export default function DocumentoNuevo() {
           <ArrowLeft className="size-4" />
           Documentos
         </Link>
-        <h1 className="mt-2 text-xl font-semibold tracking-tight">Añadir documento</h1>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Añadir documento</h1>
         <p className="mt-1 text-sm text-muted">
           Elige cómo quieres incorporar el albarán. El texto se extrae automáticamente
           y podrás revisarlo antes de confirmar.

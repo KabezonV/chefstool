@@ -79,18 +79,18 @@ export default function AppShell() {
       <aside
         id="menu-lateral"
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col border-r border-border bg-card transition-transform lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col bg-sidebar text-sidebar-foreground transition-transform lg:static lg:translate-x-0',
           menuOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-4">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <Marca />
+            <Marca tono="inverso" />
           </Link>
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-label="Cerrar menú"
           >
@@ -99,7 +99,7 @@ export default function AppShell() {
         </div>
 
         <div className="px-3 pb-3">
-          <Button asChild variant="default" className="w-full justify-start">
+          <Button asChild variant="inverso" className="w-full justify-start">
             <Link to="/documentos/nuevo" onClick={() => setMenuOpen(false)}>
               <Plus className="size-4" />
               Añadir documento
@@ -118,10 +118,10 @@ export default function AppShell() {
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
+                      'flex items-center gap-2.5 rounded-full px-3.5 py-2 text-sm transition-colors',
                       isActive
-                        ? 'bg-primary/10 font-medium text-primary'
-                        : 'text-muted hover:bg-hover hover:text-foreground',
+                        ? 'bg-sidebar-active font-medium text-sidebar-foreground'
+                        : 'text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground',
                     )
                   }
                 >
@@ -133,14 +133,14 @@ export default function AppShell() {
           </ul>
         </nav>
 
-        <div className="border-t border-border px-4 py-3">
+        <div className="border-t border-sidebar-active px-4 py-3">
           <p className="truncate text-sm font-medium">{sesion?.nombre ?? 'Invitado'}</p>
-          <p className="truncate text-xs text-muted">
+          <p className="truncate text-xs text-sidebar-muted">
             {sesion?.organizacion ?? 'Sin organizacion'} · {sesion?.rol ?? ''}
           </p>
           {locales.length > 0 && (
             <select
-              className="mt-2 h-8 w-full rounded-lg border border-border bg-card px-2 text-xs"
+              className="mt-2 h-8 w-full rounded-lg border border-sidebar-active bg-sidebar-hover px-2 text-xs text-sidebar-foreground"
               value={sesion?.localId ?? ''}
               onChange={(event) => cambiarLocal(event.target.value)}
               aria-label="Local activo"
@@ -151,11 +151,14 @@ export default function AppShell() {
             </select>
           )}
           <div className="mt-2 flex items-center justify-between gap-2">
-            <BotonTema variante="texto" />
+            <BotonTema
+              variante="texto"
+              className="text-sidebar-muted hover:text-sidebar-foreground"
+            />
             <button
               type="button"
               onClick={salir}
-              className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground"
+              className="inline-flex items-center gap-1 text-xs text-sidebar-muted hover:text-sidebar-foreground"
             >
               <LogOut className="size-3.5" />
               Cerrar sesión

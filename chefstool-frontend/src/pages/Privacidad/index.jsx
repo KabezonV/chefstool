@@ -21,7 +21,7 @@ export default function Privacidad() {
         </div>
 
         <div className="space-y-4 rounded-xl border border-border bg-card p-5">
-          <h1 className="text-xl font-semibold tracking-tight">Protección de datos</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Protección de datos</h1>
           <p className="text-sm text-muted">
             Resumen en lenguaje claro de cómo tratamos los datos personales, conforme al
             Reglamento (UE) 2016/679 (RGPD) y a la LOPDGDD.

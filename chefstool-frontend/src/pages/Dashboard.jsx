@@ -53,7 +53,7 @@ export default function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Resumen de tu operación</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Resumen de tu operación</h1>
         <p className="mt-1 text-sm text-muted">Datos reales de tus compras confirmadas.</p>
       </div>
 

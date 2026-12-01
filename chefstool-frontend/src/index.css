@@ -26,6 +26,13 @@
   --color-marca-plato: #f6f3ec;
   --color-marca-merma: #e2602f;
 
+  /* Barra lateral: siempre en verde albahaca, también en modo oscuro. */
+  --color-sidebar: #1f4d3a;
+  --color-sidebar-foreground: #f6f3ec;
+  --color-sidebar-muted: rgb(246 243 236 / 0.74);
+  --color-sidebar-hover: rgb(246 243 236 / 0.1);
+  --color-sidebar-active: rgb(246 243 236 / 0.16);
+
   /* Superficies suaves y avisos: cambian con el tema. */
   --color-hover: rgb(28 31 29 / 0.04);
   --color-active: rgb(28 31 29 / 0.07);
@@ -52,8 +59,8 @@
     -apple-system,
     sans-serif;
 
-  --radius-lg: 0.625rem;
-  --radius-xl: 1rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
 
   /* Las tarjetas flotan sobre el fondo crema sin necesidad de un borde marcado. */
   --shadow-tarjeta: 0 1px 2px rgb(28 31 29 / 0.05), 0 2px 6px rgb(28 31 29 / 0.04);
