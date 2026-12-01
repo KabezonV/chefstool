@@ -6,7 +6,7 @@
 
 ## 1. Conclusión rápida
 
-**Hecho: Chefstool ya no depende de Supabase.** Usa **PostgreSQL estándar** por JDBC y la
+**Hecho: Mermia ya no depende de Supabase.** Usa **PostgreSQL estándar** por JDBC y la
 base la pone el `docker-compose` (o Amazon RDS, o cualquier PostgreSQL propio) sin tocar
 una línea de lógica de negocio. Las referencias que quedaban en el código, en la
 configuración y en el almacenamiento de archivos se han eliminado.

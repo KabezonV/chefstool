@@ -54,7 +54,7 @@ export default function FichaDetalle() {
               : String(detalle.precioVenta),
         })
         setLineas(
-          detalle.lineas.map((linea) => ({
+          (detalle.lineas ?? []).map((linea) => ({
             productoId: linea.productoId ?? '',
             descripcion: linea.descripcion ?? '',
             cantidad: String(linea.cantidad ?? 0),
@@ -63,7 +63,7 @@ export default function FichaDetalle() {
         )
         setPrecios(
           Object.fromEntries(
-            detalle.lineas
+            (detalle.lineas ?? [])
               .filter((linea) => linea.productoId && linea.precioUnitario !== null)
               .map((linea) => [linea.productoId, Number(linea.precioUnitario)]),
           ),

@@ -28,7 +28,12 @@ export default function ProductoDetalle() {
       .get(`/productos/${id}/precios`)
       .then((detalle) => {
         if (!activo) return
-        setDatos(detalle)
+        // Las listas siempre presentes: si la API omite una, la pantalla no revienta.
+        setDatos({
+          ...detalle,
+          proveedores: detalle.proveedores ?? [],
+          evolucion: detalle.evolucion ?? [],
+        })
         setError(null)
       })
       .catch((err) => activo && setError(err.message))

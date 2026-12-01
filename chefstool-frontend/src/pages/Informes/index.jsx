@@ -18,6 +18,17 @@ import Barras from '@/components/ui/barras'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { BotonesExportar, Celda, Tabla } from '@/components/ui/tabla'
 
+/** Igual que en el panel: listas y KPIs presentes aunque la API omita alguno. */
+function normalizarPanel(datos) {
+  return {
+    ...datos,
+    kpis: { gastoMes: 0, gastoMesAnterior: 0, ...datos?.kpis },
+    gastoPorMes: datos?.gastoPorMes ?? [],
+    gastoPorProveedor: datos?.gastoPorProveedor ?? [],
+    mayoresVariaciones: datos?.mayoresVariaciones ?? [],
+  }
+}
+
 export default function Informes() {
   const [panel, setPanel] = useState(null)
   const [proveedores, setProveedores] = useState([])
@@ -29,8 +40,8 @@ export default function Informes() {
     Promise.all([api.get('/informes/panel'), api.get('/informes/proveedores')])
       .then(([datosPanel, datosProveedores]) => {
         if (!activo) return
-        setPanel(datosPanel)
-        setProveedores(datosProveedores)
+        setPanel(normalizarPanel(datosPanel))
+        setProveedores(Array.isArray(datosProveedores) ? datosProveedores : [])
       })
       .catch((err) => activo && setError(err.message))
 

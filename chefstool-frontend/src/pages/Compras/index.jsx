@@ -377,7 +377,7 @@ export default function Compras() {
                   </tr>
                 </thead>
                 <tbody>
-                  {detalle.lineas.map((linea) => (
+                  {(detalle.lineas ?? []).map((linea) => (
                     <tr key={linea.id} className="border-b border-border/60 last:border-0">
                       <Celda
                         etiqueta="Producto"

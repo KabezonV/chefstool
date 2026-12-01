@@ -1,10 +1,6 @@
 // Vendors
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-
-// Handlers
-import { api } from '@/lib/api'
 
 // Components
 import Auditoria from '@/pages/Auditoria'

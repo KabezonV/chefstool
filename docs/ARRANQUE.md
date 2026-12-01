@@ -1,4 +1,4 @@
-# Arrancar Chefstool en tu ordenador
+# Arrancar Mermia en tu ordenador
 
 Guía para tener la aplicación funcionando en local en unos 5 minutos.
 

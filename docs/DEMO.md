@@ -1,6 +1,6 @@
 # Demostración a un cliente (en local)
 
-Guion, preparación y plan B para enseñar Chefstool desde tu ordenador en unos
+Guion, preparación y plan B para enseñar Mermia desde tu ordenador en unos
 10 minutos.
 
 ## Antes de la reunión (5 minutos)

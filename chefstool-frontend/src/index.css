@@ -94,6 +94,12 @@
     letter-spacing: -0.015em;
   }
 
+  /* Foco visible y coherente en todo lo que no define su propio anillo. */
+  :where(a, button, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
   ::selection {
     background-color: var(--color-success-soft);
     color: var(--color-foreground);
@@ -126,11 +132,13 @@
   --color-active: rgb(246 243 236 / 0.11);
   --color-sunken: rgb(246 243 236 / 0.08);
   --color-track: rgb(246 243 236 / 0.14);
-  --color-danger-soft: rgb(255 138 99 / 0.14);
+  /* Sólidos, no translúcidos: así el texto de los badges mantiene el contraste
+     AA se apoye en la tarjeta o en una banda bg-hover. */
+  --color-danger-soft: #46322b;
   --color-warning: #e9b267;
-  --color-warning-soft: rgb(233 178 103 / 0.14);
+  --color-warning-soft: #4a4232;
   --color-warning-border: rgb(233 178 103 / 0.35);
-  --color-success-soft: rgb(127 211 166 / 0.14);
+  --color-success-soft: #2c4034;
   --color-success-border: rgb(127 211 166 / 0.35);
 
   --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.2);
