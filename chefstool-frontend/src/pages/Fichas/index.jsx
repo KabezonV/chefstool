@@ -52,7 +52,7 @@ export default function Fichas() {
             Escandallos con coste real por ración y margen.
           </p>
         </div>
-        <Button asChild variant="accent">
+        <Button asChild variant="default">
           <Link to="/fichas/nuevo">
             <Plus className="size-4" />
             Nueva ficha

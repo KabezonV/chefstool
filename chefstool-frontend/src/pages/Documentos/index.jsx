@@ -88,7 +88,7 @@ export default function Documentos() {
             Albaranes y facturas: desde la foto hasta la compra confirmada.
           </p>
         </div>
-        <Button asChild variant="accent">
+        <Button asChild variant="default">
           <Link to="/documentos/nuevo">
             <Plus className="size-4" />
             Añadir documento

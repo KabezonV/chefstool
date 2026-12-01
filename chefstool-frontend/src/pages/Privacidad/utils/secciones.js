@@ -3,9 +3,9 @@ export const SECCIONES_PRIVACIDAD = [
   {
     titulo: 'Quién trata tus datos',
     texto:
-      'Chefstool es una aplicación de control de costes de cocina. El responsable del ' +
+      'Mermia es una aplicación de control de costes de cocina. El responsable del ' +
       'tratamiento es la empresa usuaria de la aplicación (tu organización), que decide qué ' +
-      'datos introduce. El soporte técnico de Chefstool solo accede a ellos para mantener el ' +
+      'datos introduce. El soporte técnico de Mermia solo accede a ellos para mantener el ' +
       'servicio.',
   },
   {

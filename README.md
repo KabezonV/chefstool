@@ -3,6 +3,12 @@
 Control de compras y costes para cocinas profesionales: sube el albarán, revísalo y
 obtén costes reales, márgenes y comparativas de proveedores.
 
+> La interfaz se presenta con la marca **Mermia** (*Controla la merma, cuida el
+> margen*). El nombre del repositorio y de los módulos se mantiene como `chefstool`,
+> igual que las claves de `localStorage` para no cerrar la sesión a los usuarios
+> actuales. La paleta y la tipografía están documentadas en
+> [`chefstool-frontend/README.md`](chefstool-frontend/README.md#identidad-y-tema).
+
 - `chefstool-backend`: Java 25 (LTS) + Spring Boot 4 + Maven + JPA/PostgreSQL + Flyway.
 - `chefstool-frontend`: React 19 + Vite + Tailwind CSS 4 + React Router (PWA instalable).
 

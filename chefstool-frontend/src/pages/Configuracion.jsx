@@ -100,7 +100,7 @@ export default function Configuracion() {
       const url = URL.createObjectURL(blob)
       const enlace = document.createElement('a')
       enlace.href = url
-      enlace.download = 'chefstool-mis-datos.json'
+      enlace.download = 'mermia-mis-datos.json'
       document.body.appendChild(enlace)
       enlace.click()
       enlace.remove()

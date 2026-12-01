@@ -286,7 +286,7 @@ export default function ResourcePage({ recurso }) {
               />
             </label>
           )}
-          <Button onClick={abrirNuevo} variant="accent">
+          <Button onClick={abrirNuevo} variant="default">
             <Plus className="size-4" />
             Nuevo {singular}
           </Button>

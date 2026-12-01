@@ -64,7 +64,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Gasto total</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight">
+            <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
               {moneda(panel.gastoTotal)}
             </p>
             <p className="mt-1 text-xs text-muted">
@@ -75,7 +75,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Gasto del mes</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight">
+            <p className="mt-1 font-display text-2xl font-semibold tracking-tight">
               {moneda(panel.kpis.gastoMes)}
             </p>
             <p className="mt-1 text-xs text-muted">
@@ -86,7 +86,7 @@ export default function Informes() {
         <Card>
           <CardContent className="pt-5">
             <p className="text-xs font-medium text-muted">Ahorro potencial estimado</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight text-success">
+            <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-success">
               {moneda(panel.ahorroPotencial)}
             </p>
             <p className="mt-1 text-xs text-muted">

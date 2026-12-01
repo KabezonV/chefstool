@@ -1,5 +1,5 @@
 // Vendors
-import { ChefHat, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 
@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/auth-context'
 // Components
 import { Button } from '@/components/ui/button'
 import { Field, Input, InputContrasena } from '@/components/ui/input'
+import { Simbolo } from '@/components/ui/marca'
 import BotonTema from '@/components/ui/tema'
 
 export default function Auth() {
@@ -78,14 +79,10 @@ export default function Auth() {
       </div>
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <ChefHat className="size-5" />
-          </span>
+          <Simbolo className="size-10" />
           <div>
-            <p className="text-lg font-semibold tracking-tight">Chefstool</p>
-            <p className="text-xs text-muted">
-              Control de compras y costes para cocinas profesionales
-            </p>
+            <p className="font-display text-lg font-semibold tracking-tight lowercase">mermia</p>
+            <p className="text-xs text-muted">Controla la merma, cuida el margen.</p>
           </div>
         </div>
 
@@ -217,7 +214,7 @@ export default function Auth() {
               </button>
             )}
 
-            <Button type="submit" variant="accent" className="w-full" disabled={cargando}>
+            <Button type="submit" variant="default" className="w-full" disabled={cargando}>
               {cargando ? <Loader2 className="size-4 animate-spin" /> : null}
               {modo === 'login' && 'Entrar'}
               {modo === 'registro' && 'Crear cuenta'}

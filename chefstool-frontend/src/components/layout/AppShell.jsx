@@ -1,5 +1,5 @@
 // Vendors
-import { ChefHat, LogOut, Menu, Plus, X } from 'lucide-react'
+import { LogOut, Menu, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
@@ -19,6 +19,7 @@ import { useAuth } from '@/lib/auth-context'
 
 // Components
 import { Button } from '@/components/ui/button'
+import Marca from '@/components/ui/marca'
 import BotonTema from '@/components/ui/tema'
 
 export default function AppShell() {
@@ -84,10 +85,7 @@ export default function AppShell() {
       >
         <div className="flex items-center justify-between gap-2 px-4 py-4">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <ChefHat className="size-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">Chefstool</span>
+            <Marca />
           </Link>
           <Button
             variant="ghost"
@@ -101,7 +99,7 @@ export default function AppShell() {
         </div>
 
         <div className="px-3 pb-3">
-          <Button asChild variant="accent" className="w-full justify-start">
+          <Button asChild variant="default" className="w-full justify-start">
             <Link to="/documentos/nuevo" onClick={() => setMenuOpen(false)}>
               <Plus className="size-4" />
               Añadir documento
@@ -122,7 +120,7 @@ export default function AppShell() {
                     cn(
                       'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
                       isActive
-                        ? 'bg-active font-medium text-foreground'
+                        ? 'bg-primary/10 font-medium text-primary'
                         : 'text-muted hover:bg-hover hover:text-foreground',
                     )
                   }
@@ -180,7 +178,7 @@ export default function AppShell() {
             >
               <Menu className="size-4" />
             </Button>
-            <span className="truncate text-sm text-muted lg:hidden">Chefstool</span>
+            <Marca className="lg:hidden" tamano="size-6" />
           </div>
           <Button asChild size="sm" className="shrink-0 lg:hidden">
             <Link to="/documentos/nuevo">

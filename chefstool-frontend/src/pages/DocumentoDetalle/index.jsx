@@ -777,7 +777,7 @@ export default function DocumentoDetalle() {
               {guardando ? <Loader2 className="size-4 animate-spin" /> : null}
               Guardar borrador
             </Button>
-            <Button variant="accent" disabled={guardando} onClick={confirmar}>
+            <Button variant="default" disabled={guardando} onClick={confirmar}>
               Confirmar y guardar
             </Button>
           </>

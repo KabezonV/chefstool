@@ -406,7 +406,7 @@ export default function FichaDetalle() {
         <Button variant="ghost" disabled={guardando} onClick={eliminar}>
           Eliminar ficha
         </Button>
-        <Button variant="accent" disabled={guardando} onClick={guardar}>
+        <Button variant="default" disabled={guardando} onClick={guardar}>
           {guardando ? <Loader2 className="size-4 animate-spin" /> : null}
           Guardar cambios
         </Button>

@@ -1,4 +1,4 @@
-const CACHE = 'chefstool-v2'
+const CACHE = 'mermia-v1'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest']
 
 self.addEventListener('install', (evento) => {

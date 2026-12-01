@@ -1,4 +1,4 @@
-# Chefstool — frontend
+# Mermia — frontend
 
 React 19 + Vite + Tailwind CSS 4 + React Router.
 
@@ -14,7 +14,7 @@ npm run lint
 ```
 src/
   components/layout/   AppShell (barra lateral + cabecera)
-  components/ui/       Botones, tarjetas y badges reutilizables
+  components/ui/       Botones, tarjetas, badges y el símbolo de marca
   config/navigation.jsx  Menú lateral (una entrada por módulo)
   lib/                 Cliente HTTP y utilidades (cn)
   pages/               Pantallas por módulo
@@ -22,3 +22,39 @@ src/
 
 `VITE_API_URL` (por defecto `/api`) define la base de la API; en desarrollo el
 proxy de Vite la redirige a `http://localhost:8080`.
+
+## Identidad y tema
+
+Los colores viven en un único sitio: el bloque `@theme` de `src/index.css`. Los
+componentes usan tokens (`bg-card`, `text-muted`, `border-border`…) y nunca hex
+sueltos, así que cambiar de tema no obliga a tocar pantallas.
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `primary` | `#1F4D3A` Verde Albahaca | `#6FBF95` | Marca y botones |
+| `accent` | `#E2602F` Naranja Azafrán | `#F0784A` | Merma y barras de datos |
+| `danger` | `#A83518` | `#FF8A63` | Errores y merma crítica |
+| `warning` | `#8A5514` | `#E9B267` | Avisos de precio |
+| `success` | `#2C6B4F` | `#7FD3A6` | Ahorro y confirmaciones |
+| `background` | `#F6F3EC` Crema Harina | `#1C1F1D` Carbón | Fondos |
+| `card` | `#FFFFFF` | `#242826` | Superficies |
+
+Verde = control y ahorro · Naranja = merma y alertas. Todas las combinaciones de
+texto sobre superficie cumplen contraste AA (≥ 4,5:1).
+
+### Tipografía
+
+- **Sora** (`font-display`): logotipo, titulares (`h1`–`h3`) y cifras grandes.
+- **Inter** (`font-sans`): interfaz, tablas y textos.
+
+Ambas se sirven desde el propio paquete (`@fontsource-variable/*`), no desde una
+CDN, para que la PWA siga funcionando sin conexión.
+
+### Símbolo
+
+`src/components/ui/marca.jsx` dibuja el plato como gráfico circular y la porción
+separada (la merma). El mismo trazado se repite en `public/favicon.svg` y en los
+iconos PNG de la PWA; los tres deben cambiar juntos.
+
+El tema claro/oscuro se elige con la clase `.dark` en `<html>` (`src/lib/tema.jsx`).
+El script de `index.html` la aplica antes del primer pintado para evitar destellos.

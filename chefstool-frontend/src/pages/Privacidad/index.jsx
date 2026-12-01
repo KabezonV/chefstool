@@ -1,20 +1,21 @@
 // Vendors
-import { ArrowLeft, ChefHat } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 // Utils
 import { SECCIONES_PRIVACIDAD } from './utils/secciones'
+
+// Components
+import { Simbolo } from '@/components/ui/marca'
 
 export default function Privacidad() {
   return (
     <div className="min-h-dvh bg-background px-4 py-10">
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <ChefHat className="size-5" />
-          </span>
+          <Simbolo className="size-10" />
           <div>
-            <p className="text-lg font-semibold tracking-tight">Chefstool</p>
+            <p className="font-display text-lg font-semibold tracking-tight lowercase">mermia</p>
             <p className="text-xs text-muted">Aviso de privacidad</p>
           </div>
         </div>
