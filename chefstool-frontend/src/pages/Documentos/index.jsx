@@ -122,7 +122,7 @@ export default function Documentos() {
               <Input
                 type="date"
                 aria-label="Albaranes desde"
-                className="h-8 w-32 sm:w-36"
+                className="h-8 w-36 px-2"
                 value={periodo.desde}
                 onChange={(event) =>
                   setPeriodo((previo) => ({ ...previo, desde: event.target.value }))
@@ -131,7 +131,7 @@ export default function Documentos() {
               <Input
                 type="date"
                 aria-label="Albaranes hasta"
-                className="h-8 w-32 sm:w-36"
+                className="h-8 w-36 px-2"
                 value={periodo.hasta}
                 onChange={(event) =>
                   setPeriodo((previo) => ({ ...previo, hasta: event.target.value }))
