@@ -23,6 +23,13 @@ src/
 `VITE_API_URL` (por defecto `/api`) define la base de la API; en desarrollo el
 proxy de Vite la redirige a `http://localhost:8080`.
 
+Si el backend lo tienes en Docker (que no publica el 8080), arranca apuntando al
+proxy de nginx del contenedor:
+
+```bash
+VITE_API_PROXY=http://localhost:8081 npm run dev
+```
+
 ## Identidad y tema
 
 Los colores viven en un único sitio: el bloque `@theme` de `src/index.css`. Los
