@@ -17,6 +17,24 @@ import Barras from '@/components/ui/barras'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
+/** El panel se pinta siempre con sus listas y KPIs presentes, aunque la API omita alguno. */
+function normalizarPanel(datos) {
+  return {
+    ...datos,
+    kpis: {
+      gastoMes: 0,
+      comprasMes: 0,
+      documentosPendientes: 0,
+      variacionPct: null,
+      ...datos?.kpis,
+    },
+    alertas: datos?.alertas ?? [],
+    documentosPorRevisar: datos?.documentosPorRevisar ?? [],
+    gastoPorProveedor: datos?.gastoPorProveedor ?? [],
+    gastoPorMes: datos?.gastoPorMes ?? [],
+  }
+}
+
 export default function Dashboard() {
   const [panel, setPanel] = useState(null)
   const [error, setError] = useState(null)
@@ -27,7 +45,7 @@ export default function Dashboard() {
 
     api
       .get('/informes/panel')
-      .then((datos) => activo && setPanel(datos))
+      .then((datos) => activo && setPanel(normalizarPanel(datos)))
       .catch((err) => activo && setError(err.message))
 
     return () => {
@@ -53,7 +71,7 @@ export default function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Resumen de tu operación</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Resumen de tu operación</h1>
         <p className="mt-1 text-sm text-muted">Datos reales de tus compras confirmadas.</p>
       </div>
 

@@ -7,7 +7,7 @@ export default function Kpi({ etiqueta, valor, detalle, tono }) {
     <Card>
       <CardContent className="pt-5">
         <p className="text-xs font-medium text-muted">{etiqueta}</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight">{valor}</p>
+        <p className="mt-1 font-display text-4xl font-semibold tracking-tight">{valor}</p>
         {detalle && (
           <p
             className={

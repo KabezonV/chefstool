@@ -47,12 +47,12 @@ export default function Fichas() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Fichas técnicas</h1>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Fichas técnicas</h1>
           <p className="mt-1 text-sm text-muted">
             Escandallos con coste real por ración y margen.
           </p>
         </div>
-        <Button asChild variant="accent">
+        <Button asChild variant="default">
           <Link to="/fichas/nuevo">
             <Plus className="size-4" />
             Nueva ficha

@@ -1,4 +1,4 @@
-# Manual de usuario de Chefstool
+# Manual de usuario de Mermia
 
 Guía para el día a día en cocina. Está pensada para imprimirse o consultarse en la
 tablet; no hace falta saber nada de informática.

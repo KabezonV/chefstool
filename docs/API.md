@@ -1,4 +1,4 @@
-# API de Chefstool
+# API de Mermia
 
 Base: `http://localhost:8080/api`
 

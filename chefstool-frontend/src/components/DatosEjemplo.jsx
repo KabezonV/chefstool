@@ -46,7 +46,7 @@ export default function DatosEjemplo({ onCargado }) {
         </p>
         <p>Es reversible: puedes borrar cada registro desde sus listados.</p>
         {error && <p className="text-danger">{error}</p>}
-        <Button onClick={cargar} disabled={cargando} variant="accent">
+        <Button onClick={cargar} disabled={cargando} variant="default">
           {cargando ? 'Cargando datos…' : 'Cargar datos de ejemplo'}
         </Button>
       </CardContent>

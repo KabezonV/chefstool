@@ -26,7 +26,10 @@ export default defineConfig({
     allowedHosts: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        // En desarrollo local apunta al backend de Spring Boot. Si lo estás
+        // ejecutando en Docker (que no publica el 8080), arranca con
+        // VITE_API_PROXY=http://localhost:8081 y usará el proxy de nginx.
+        target: process.env.VITE_API_PROXY ?? 'http://localhost:8080',
         changeOrigin: true,
       },
     },

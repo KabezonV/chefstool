@@ -1,23 +1,30 @@
 // Vendors
-import { ChefHat, LogOut, Menu, Plus, X } from 'lucide-react'
+import { LogOut, Menu, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
 // Utils
+import { esGestor } from '@/lib/permisos'
 import { cn } from '@/lib/utils'
 
 // Enumerations
 import { navItems } from '@/config/navigation'
+import { CLAVE_REFRESH, CLAVE_SESION } from '@/constants/claves'
+
+// Handlers
+import { api, guardarToken } from '@/lib/api'
 
 // Hooks
 import { useAuth } from '@/lib/auth-context'
 
 // Components
 import { Button } from '@/components/ui/button'
+import Marca from '@/components/ui/marca'
 import BotonTema from '@/components/ui/tema'
 
 export default function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [locales, setLocales] = useState([])
   const { sesion, salir } = useAuth()
 
   useEffect(() => {
@@ -38,6 +45,26 @@ export default function AppShell() {
     }
   }, [menuOpen])
 
+  useEffect(() => {
+    let activo = true
+    api.get('/locales')
+      .then((filas) => activo && setLocales(filas))
+      .catch(() => activo && setLocales([]))
+    return () => { activo = false }
+  }, [])
+
+  async function cambiarLocal(id) {
+    try {
+      const datos = await api.post(`/locales/${id}/seleccionar`, {})
+      guardarToken(datos.token)
+      localStorage.setItem(CLAVE_REFRESH, datos.refreshToken)
+      localStorage.setItem(CLAVE_SESION, JSON.stringify(datos))
+      window.location.reload()
+    } catch {
+      // Se conserva el local actual si no se puede cambiar.
+    }
+  }
+
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
       {menuOpen && (
@@ -52,21 +79,18 @@ export default function AppShell() {
       <aside
         id="menu-lateral"
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col border-r border-border bg-card transition-transform lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col bg-sidebar text-sidebar-foreground transition-transform lg:static lg:translate-x-0',
           menuOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-4">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <ChefHat className="size-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">Chefstool</span>
+            <Marca tono="inverso" />
           </Link>
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-label="Cerrar menú"
           >
@@ -75,7 +99,7 @@ export default function AppShell() {
         </div>
 
         <div className="px-3 pb-3">
-          <Button asChild variant="accent" className="w-full justify-start">
+          <Button asChild variant="inverso" className="w-full justify-start">
             <Link to="/documentos/nuevo" onClick={() => setMenuOpen(false)}>
               <Plus className="size-4" />
               Añadir documento
@@ -85,17 +109,19 @@ export default function AppShell() {
 
         <nav className="flex-1 overflow-y-auto px-2 pb-4">
           <ul className="space-y-0.5">
-            {navItems.map(({ to, label, icon: Icon }) => (
+            {navItems
+              .filter(({ soloGestores }) => !soloGestores || esGestor(sesion?.rol))
+              .map(({ to, label, icon: Icon }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   onClick={() => setMenuOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors',
+                      'flex items-center gap-2.5 rounded-full px-3.5 py-2 text-sm transition-colors',
                       isActive
-                        ? 'bg-active font-medium text-foreground'
-                        : 'text-muted hover:bg-hover hover:text-foreground',
+                        ? 'bg-sidebar-active font-medium text-sidebar-foreground'
+                        : 'text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground',
                     )
                   }
                 >
@@ -107,17 +133,32 @@ export default function AppShell() {
           </ul>
         </nav>
 
-        <div className="border-t border-border px-4 py-3">
+        <div className="border-t border-sidebar-active px-4 py-3">
           <p className="truncate text-sm font-medium">{sesion?.nombre ?? 'Invitado'}</p>
-          <p className="truncate text-xs text-muted">
+          <p className="truncate text-xs text-sidebar-muted">
             {sesion?.organizacion ?? 'Sin organizacion'} · {sesion?.rol ?? ''}
           </p>
+          {locales.length > 0 && (
+            <select
+              className="mt-2 h-8 w-full rounded-lg border border-sidebar-active bg-sidebar-hover px-2 text-xs text-sidebar-foreground"
+              value={sesion?.localId ?? ''}
+              onChange={(event) => cambiarLocal(event.target.value)}
+              aria-label="Local activo"
+            >
+              {locales.map((local) => (
+                <option key={local.id} value={local.id}>{local.nombre}</option>
+              ))}
+            </select>
+          )}
           <div className="mt-2 flex items-center justify-between gap-2">
-            <BotonTema variante="texto" />
+            <BotonTema
+              variante="texto"
+              className="text-sidebar-muted hover:text-sidebar-foreground"
+            />
             <button
               type="button"
               onClick={salir}
-              className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground"
+              className="inline-flex items-center gap-1 text-xs text-sidebar-muted hover:text-sidebar-foreground"
             >
               <LogOut className="size-3.5" />
               Cerrar sesión
@@ -140,7 +181,7 @@ export default function AppShell() {
             >
               <Menu className="size-4" />
             </Button>
-            <span className="truncate text-sm text-muted lg:hidden">Chefstool</span>
+            <Marca className="lg:hidden" tamano="size-6" />
           </div>
           <Button asChild size="sm" className="shrink-0 lg:hidden">
             <Link to="/documentos/nuevo">

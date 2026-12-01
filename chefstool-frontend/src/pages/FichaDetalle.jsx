@@ -54,7 +54,7 @@ export default function FichaDetalle() {
               : String(detalle.precioVenta),
         })
         setLineas(
-          detalle.lineas.map((linea) => ({
+          (detalle.lineas ?? []).map((linea) => ({
             productoId: linea.productoId ?? '',
             descripcion: linea.descripcion ?? '',
             cantidad: String(linea.cantidad ?? 0),
@@ -63,7 +63,7 @@ export default function FichaDetalle() {
         )
         setPrecios(
           Object.fromEntries(
-            detalle.lineas
+            (detalle.lineas ?? [])
               .filter((linea) => linea.productoId && linea.precioUnitario !== null)
               .map((linea) => [linea.productoId, Number(linea.precioUnitario)]),
           ),
@@ -211,7 +211,7 @@ export default function FichaDetalle() {
           Fichas técnicas
         </Link>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="mt-2 min-w-0 break-words text-xl font-semibold tracking-tight">{ficha.nombre}</h1>
+          <h1 className="mt-2 min-w-0 break-words text-2xl font-semibold tracking-tight sm:text-3xl">{ficha.nombre}</h1>
           <Button variant="outline" size="sm" onClick={descargarPdf} disabled={descargandoPdf}>
             <FileDown className="size-4" />
             {descargandoPdf ? 'Generando…' : 'PDF'}
@@ -406,7 +406,7 @@ export default function FichaDetalle() {
         <Button variant="ghost" disabled={guardando} onClick={eliminar}>
           Eliminar ficha
         </Button>
-        <Button variant="accent" disabled={guardando} onClick={guardar}>
+        <Button variant="default" disabled={guardando} onClick={guardar}>
           {guardando ? <Loader2 className="size-4 animate-spin" /> : null}
           Guardar cambios
         </Button>

@@ -3,32 +3,67 @@
 /* El tema se elige con la clase `.dark` en <html> (ver lib/tema.jsx). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Identidad Mermia.
+ * Verde Albahaca = control y ahorro · Naranja Azafrán = merma y alertas.
+ * El resto son neutros cálidos derivados de Crema Harina y Carbón.
+ */
 @theme {
-  --color-background: #faf9f7;
-  --color-foreground: #1b1b1b;
+  --color-background: #f6f3ec;
+  --color-foreground: #1c1f1d;
   --color-card: #ffffff;
-  --color-muted: #6f6a63;
-  --color-border: #e7e2da;
-  --color-primary: #1b1b1b;
-  --color-primary-foreground: #faf9f7;
-  --color-accent: #c2410c;
-  --color-accent-foreground: #ffffff;
-  --color-success: #15803d;
-  --color-danger: #b91c1c;
+  --color-muted: #5f6862;
+  --color-border: #e4ded2;
+  --color-primary: #1f4d3a;
+  --color-primary-foreground: #f6f3ec;
+  --color-accent: #e2602f;
+  --color-accent-foreground: #1c1f1d;
+  --color-success: #2c6b4f;
+  --color-danger: #a83518;
+
+  /* Símbolo de la marca: el plato (crema) y la porción separada (azafrán). */
+  --color-marca: #1f4d3a;
+  --color-marca-plato: #f6f3ec;
+  --color-marca-merma: #e2602f;
+
+  /* Barra lateral: siempre en verde albahaca, también en modo oscuro. */
+  --color-sidebar: #1f4d3a;
+  --color-sidebar-foreground: #f6f3ec;
+  --color-sidebar-muted: rgb(246 243 236 / 0.74);
+  --color-sidebar-hover: rgb(246 243 236 / 0.1);
+  --color-sidebar-active: rgb(246 243 236 / 0.16);
 
   /* Superficies suaves y avisos: cambian con el tema. */
-  --color-hover: rgb(0 0 0 / 0.03);
-  --color-active: rgb(0 0 0 / 0.06);
-  --color-sunken: rgb(0 0 0 / 0.05);
-  --color-track: rgb(0 0 0 / 0.06);
-  --color-danger-soft: #fef2f2;
-  --color-warning: #b45309;
-  --color-warning-soft: #fffbeb;
-  --color-warning-border: #fde68a;
-  --color-success-soft: #ecfdf5;
-  --color-success-border: #a7f3d0;
+  --color-hover: rgb(28 31 29 / 0.04);
+  --color-active: rgb(28 31 29 / 0.07);
+  --color-sunken: rgb(28 31 29 / 0.05);
+  --color-track: rgb(28 31 29 / 0.07);
+  --color-danger-soft: #f9e0d7;
+  --color-warning: #8a5514;
+  --color-warning-soft: #f7dccf;
+  --color-warning-border: #efcfae;
+  --color-success-soft: #d6ebdd;
+  --color-success-border: #b8ddc8;
 
-  --radius-xl: 0.9rem;
+  --font-sans:
+    'Inter Variable',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  --font-display:
+    'Sora Variable',
+    'Inter Variable',
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+
+  /* Las tarjetas flotan sobre el fondo crema sin necesidad de un borde marcado. */
+  --shadow-tarjeta: 0 1px 2px rgb(28 31 29 / 0.05), 0 2px 6px rgb(28 31 29 / 0.04);
 }
 
 @layer base {
@@ -46,44 +81,67 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family:
-      system-ui,
-      -apple-system,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    font-family: var(--font-sans);
     min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Sora para titulares y cifras grandes; Inter para interfaz y tablas. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  /* Foco visible y coherente en todo lo que no define su propio anillo. */
+  :where(a, button, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-success-soft);
+    color: var(--color-foreground);
   }
 }
 
 /*
  * Tema oscuro: se redefinen las mismas variables, así que todos los componentes
  * (que usan bg-background, bg-card, text-muted…) se adaptan sin tocar sus clases.
+ * El verde se aclara para mantener el contraste sobre el carbón.
  */
 .dark {
-  --color-background: #15130f;
-  --color-foreground: #f4f1ea;
-  --color-card: #1e1b17;
-  --color-muted: #a49b8f;
-  --color-border: #332e28;
-  --color-primary: #f4f1ea;
-  --color-primary-foreground: #1a1712;
-  --color-accent: #f97316;
-  --color-accent-foreground: #1a1206;
-  --color-success: #4ade80;
-  --color-danger: #f87171;
+  --color-background: #1c1f1d;
+  --color-foreground: #f6f3ec;
+  --color-card: #242826;
+  --color-muted: #a3ada6;
+  --color-border: #343a36;
+  --color-primary: #6fbf95;
+  --color-primary-foreground: #10201a;
+  --color-accent: #f0784a;
+  --color-accent-foreground: #1c0f09;
+  --color-success: #7fd3a6;
+  --color-danger: #ff8a63;
 
-  --color-hover: rgb(255 255 255 / 0.06);
-  --color-active: rgb(255 255 255 / 0.11);
-  --color-sunken: rgb(255 255 255 / 0.08);
-  --color-track: rgb(255 255 255 / 0.14);
-  --color-danger-soft: rgb(248 113 113 / 0.13);
-  --color-warning: #fbbf24;
-  --color-warning-soft: rgb(251 191 36 / 0.13);
-  --color-warning-border: rgb(251 191 36 / 0.35);
-  --color-success-soft: rgb(74 222 128 / 0.13);
-  --color-success-border: rgb(74 222 128 / 0.35);
+  --color-marca: #2e7355;
+  --color-marca-plato: #f3efe6;
+  --color-marca-merma: #f0784a;
+
+  --color-hover: rgb(246 243 236 / 0.06);
+  --color-active: rgb(246 243 236 / 0.11);
+  --color-sunken: rgb(246 243 236 / 0.08);
+  --color-track: rgb(246 243 236 / 0.14);
+  /* Sólidos, no translúcidos: así el texto de los badges mantiene el contraste
+     AA se apoye en la tarjeta o en una banda bg-hover. */
+  --color-danger-soft: #46322b;
+  --color-warning: #e9b267;
+  --color-warning-soft: #4a4232;
+  --color-warning-border: rgb(233 178 103 / 0.35);
+  --color-success-soft: #2c4034;
+  --color-success-border: rgb(127 211 166 / 0.35);
+
+  --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.2);
 }
 
 /* Nombres de fichero o correos muy largos: parten en vez de ensanchar la tabla. */

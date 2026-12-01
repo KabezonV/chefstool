@@ -35,13 +35,35 @@ lote, cantidad, precio, importe y % de IVA):
 3. En la pantalla de revisión comprueba proveedor, fecha, las seis líneas y el total
    (41,58 €).
 
-## Resultado medido (11/11/2026)
+## Resultado medido (01/12/2026)
 
 | Fichero | Proveedor | Número y fecha | Totales | Líneas |
 | --- | --- | --- | --- | --- |
 | `albaran-ejemplo-limpio.png` | Correcto | Correctos | Correctos | 6 de 6 exactas |
-| `albaran-ejemplo-foto.jpg` | Correcto | Correctos | Correctos | 4 de 6 |
+| `albaran-ejemplo-foto.jpg` | Correcto | Correctos | Correctos | 6 de 6 exactas |
 
-La diferencia entre los dos es la calidad de la imagen: con una foto girada, con sombra y
-comprimida se pierden líneas. Es la razón del aviso que aparece al subir imágenes de menos
-de 1200 px de ancho.
+Medido ejecutando el pipeline real (`LectorImagen` + `ParserAlbaran`) sobre los ficheros, no
+a ojo: se comparan las seis descripciones con su importe esperado y los tres totales.
+
+Las dos fotos de ejemplo ya se leen enteras. Para saber dónde está el límite se generaron
+casos peores a partir del escaneo limpio:
+
+| Caso | Cómo se generó | Líneas |
+| --- | --- | --- |
+| Giro de 8° | Rotado sobre lienzo ampliado | 6 de 6 |
+| Giro de 12° | Rotado sobre lienzo ampliado | 6 de 6 |
+| Sombra fuerte | Degradado que oscurece media hoja | 6 de 6 |
+| Baja resolución | Reducido a 800 px de ancho | 6 de 6 |
+| Desenfoque | Desenfoque + JPEG al 38 % | 5 de 6 |
+| Perspectiva acusada | Esquinas desplazadas ~11 % | 0 de 6 |
+
+Los dos últimos marcan el límite actual. La **perspectiva** (foto muy inclinada de lado) no
+se corrige: el pipeline endereza giros, no deformaciones. Si el móvil se lleva bien recto,
+no aparece.
+
+## Cómo se leen las fotos torcidas
+
+El lector calcula el giro real del papel proyectando la tinta sobre filas para cada ángulo
+entre -15° y 15° y quedándose con el que deja las líneas de texto rectas. Cuando ese giro
+pasa de 2°, prueba además la versión enderezada y se queda con la que mejor puntúa. Antes
+solo se probaban ángulos fijos de ±2,5° y ±5°, que no cubren una foto hecha de pie.

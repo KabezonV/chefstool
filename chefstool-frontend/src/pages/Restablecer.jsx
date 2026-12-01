@@ -1,5 +1,5 @@
 // Vendors
-import { ChefHat, KeyRound, Loader2 } from 'lucide-react'
+import { KeyRound, Loader2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -9,6 +9,7 @@ import { api } from '@/lib/api'
 // Components
 import { Button } from '@/components/ui/button'
 import { Field, InputContrasena } from '@/components/ui/input'
+import { Simbolo } from '@/components/ui/marca'
 
 export default function Restablecer() {
   const navigate = useNavigate()
@@ -46,11 +47,9 @@ export default function Restablecer() {
     <div className="grid min-h-dvh place-items-center bg-background px-4 py-8">
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
-            <ChefHat className="size-5" />
-          </span>
+          <Simbolo className="size-10" />
           <div>
-            <p className="text-lg font-semibold tracking-tight">Chefstool</p>
+            <p className="font-display text-lg font-semibold tracking-tight lowercase">mermia</p>
             <p className="text-xs text-muted">Nueva contraseña</p>
           </div>
         </div>
@@ -105,7 +104,7 @@ export default function Restablecer() {
                 />
               </Field>
 
-              <Button type="submit" variant="accent" className="w-full" disabled={cargando}>
+              <Button type="submit" variant="default" className="w-full" disabled={cargando}>
                 {cargando ? <Loader2 className="size-4 animate-spin" /> : null}
                 Guardar contraseña
               </Button>
