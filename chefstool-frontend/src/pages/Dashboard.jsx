@@ -4,7 +4,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 // Utils
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
+
+// Enumerations
+import { ETIQUETA_SEVERIDAD } from '@/constants/tonos'
 
 // Handlers
 import { api } from '@/lib/api'
@@ -103,7 +106,7 @@ export default function Dashboard() {
         <Kpi
           etiqueta="Compras del mes"
           valor={kpis.comprasMes}
-          detalle={panel.comprasAnalizadas + ' compras históricas'}
+          detalle={plural(panel.comprasAnalizadas, 'compra histórica', 'compras históricas')}
         />
         <Kpi
           etiqueta="Documentos por revisar"
@@ -113,7 +116,7 @@ export default function Dashboard() {
         <Kpi
           etiqueta="Ahorro potencial"
           valor={moneda(panel.ahorroPotencial)}
-          detalle={panel.lineasMejorables + ' líneas por encima del mejor precio'}
+          detalle={`${plural(panel.lineasMejorables, 'línea', 'líneas')} por encima del mejor precio`}
         />
       </div>
 
@@ -156,7 +159,7 @@ export default function Dashboard() {
                 {panel.alertas.map((alerta) => (
                   <li key={alerta.id} className="flex items-start gap-2">
                     <Badge tone={alerta.severidad === 'critico' ? 'danger' : 'warning'}>
-                      {alerta.severidad}
+                      {ETIQUETA_SEVERIDAD[alerta.severidad] ?? alerta.severidad}
                     </Badge>
                     <span>{alerta.mensaje}</span>
                   </li>
@@ -214,7 +217,7 @@ export default function Dashboard() {
             <span className="font-semibold text-foreground">
               {moneda(panel.ahorroPotencial)}
             </span>{' '}
-            en {panel.lineasMejorables} líneas.
+            en {plural(panel.lineasMejorables, 'línea', 'líneas')}.
           </p>
           <Button asChild variant="outline" size="sm" className="mt-3">
             <Link to="/informes">Ver informe completo</Link>

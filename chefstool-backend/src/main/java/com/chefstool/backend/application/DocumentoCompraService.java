@@ -91,7 +91,7 @@ public class DocumentoCompraService {
         boolean demo = utiles.isEmpty();
 
         if (demo && !"demo".equalsIgnoreCase(origen)) {
-            throw new IllegalArgumentException("Adjunta un albaran o usa el modo demostracion");
+            throw new IllegalArgumentException("Adjunta un albarán o usa el modo demostración");
         }
 
         String nombre;
@@ -206,11 +206,11 @@ public class DocumentoCompraService {
                                 .filter(archivo -> archivo != null && !archivo.isEmpty())
                                 .toList();
         if (utiles.isEmpty()) {
-            throw new IllegalArgumentException("Adjunta la hoja que falta del albaran");
+            throw new IllegalArgumentException("Adjunta la hoja que falta del albarán");
         }
         if (documento.getRutaAlmacenamiento() == null) {
             throw new IllegalArgumentException(
-                    "Este documento no tiene archivo: sube el albaran completo en Documentos");
+                    "Este documento no tiene archivo: sube el albarán completo en Documentos");
         }
 
         List<byte[]> hojas = new ArrayList<>();
@@ -329,7 +329,7 @@ public class DocumentoCompraService {
         }
         if (java.time.temporal.ChronoUnit.DAYS.between(desde, hasta) > 400) {
             throw new IllegalArgumentException(
-                    "El periodo es demasiado largo: descarga como maximo un ano por vez");
+                    "El periodo es demasiado largo: descarga como máximo un año por vez");
         }
 
         UUID organizacionId = organizacionService.organizacionActual();
@@ -500,7 +500,7 @@ public class DocumentoCompraService {
             return juntarImagenesEnPdf(hojas);
         }
         throw new DocumentoIlegibleException(
-                "No mezcles fotos y PDFs en un mismo albaran. Anade la hoja en el mismo formato "
+                "No mezcles fotos y PDFs en un mismo albarán. Añade la hoja en el mismo formato "
                         + "que las anteriores (foto con foto, PDF con PDF).");
     }
 
@@ -534,7 +534,7 @@ public class DocumentoCompraService {
             return salida.toByteArray();
         } catch (IOException ex) {
             throw new DocumentoIlegibleException(
-                    "No se pudieron juntar los PDFs del albaran: " + ex.getMessage());
+                    "No se pudieron juntar los PDFs del albarán: " + ex.getMessage());
         }
     }
 
@@ -565,7 +565,7 @@ public class DocumentoCompraService {
             return salida.toByteArray();
         } catch (IOException ex) {
             throw new DocumentoIlegibleException(
-                    "No se pudieron juntar las hojas del albaran: " + ex.getMessage());
+                    "No se pudieron juntar las hojas del albarán: " + ex.getMessage());
         }
     }
 }

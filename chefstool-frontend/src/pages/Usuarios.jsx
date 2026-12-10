@@ -3,11 +3,11 @@ import { Check, Loader2, MailPlus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 // Utils
-import { fechaCorta } from '@/lib/formato'
+import { fechaCorta, plural } from '@/lib/formato'
 import { esGestor } from '@/lib/permisos'
 
 // Enumerations
-import { ROLES } from '@/constants/roles'
+import { ETIQUETA_ROL, ROLES } from '@/constants/roles'
 
 // Handlers
 import { api } from '@/lib/api'
@@ -186,7 +186,9 @@ export default function Usuarios() {
       <Card>
         <CardHeader>
           <CardTitle>Miembros</CardTitle>
-          <Badge>{cargando ? 'Cargando…' : miembros.length + ' miembros'}</Badge>
+          <Badge>
+            {cargando ? 'Cargando…' : plural(miembros.length, 'miembro', 'miembros')}
+          </Badge>
         </CardHeader>
         <CardContent className="px-0 pb-0">
           <div className="overflow-x-auto">
@@ -223,7 +225,7 @@ export default function Usuarios() {
                           ))}
                         </Select>
                       ) : (
-                        <Badge>{miembro.rol}</Badge>
+                        <Badge>{ETIQUETA_ROL[miembro.rol] ?? miembro.rol}</Badge>
                       )}
                     </Celda>
                   </tr>
@@ -249,7 +251,8 @@ export default function Usuarios() {
                 <div>
                   <p className="font-medium">{pendiente.email}</p>
                   <p className="text-xs text-muted">
-                    {pendiente.rol} · invitado el {fechaCorta(pendiente.createdAt)}
+                    {ETIQUETA_ROL[pendiente.rol] ?? pendiente.rol} · invitado el{' '}
+                    {fechaCorta(pendiente.createdAt)}
                   </p>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => cancelar(pendiente.id)}>

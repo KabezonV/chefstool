@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 // Utils
+import { plural } from '@/lib/formato'
 import { cn } from '@/lib/utils'
 
 // Handlers
@@ -369,7 +370,11 @@ export default function ResourcePage({ recurso }) {
               onExcel={() => exportar(columnasExport, 'xlsx')}
               exportando={exportando}
             />
-            <Badge>{cargando ? 'Cargando…' : `${datos.totalElementos} registros`}</Badge>
+            <Badge>
+              {cargando
+                ? 'Cargando…'
+                : plural(datos.totalElementos, 'registro', 'registros')}
+            </Badge>
           </div>
         </CardHeader>
         <CardContent className="px-0 pb-0">

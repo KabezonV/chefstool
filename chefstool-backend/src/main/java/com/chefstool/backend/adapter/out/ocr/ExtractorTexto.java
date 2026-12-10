@@ -84,7 +84,7 @@ public class ExtractorTexto implements ExtractorDocumento {
         if (resultado.extraccion().lineas().isEmpty()
                 && resultado.extraccion().proveedorNombre() == null) {
             throw new DocumentoIlegibleException(
-                    "Se ha leido el documento pero no se han reconocido lineas ni proveedor. "
+                    "Se ha leído el documento pero no se han reconocido líneas ni proveedor. "
                             + "Revisalo y completalo a mano.");
         }
 
@@ -114,7 +114,7 @@ public class ExtractorTexto implements ExtractorDocumento {
         if (texto.isEmpty()) {
             throw new DocumentoIlegibleException(
                     "El PDF parece un escaneo y no se ha podido leer por OCR. "
-                            + "Sube una foto del albaran o revisalo a mano.");
+                            + "Sube una foto del albarán o revísalo a mano.");
         }
         return texto.toString();
     }

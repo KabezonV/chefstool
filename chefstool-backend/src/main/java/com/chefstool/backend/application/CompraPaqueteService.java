@@ -53,7 +53,7 @@ public class CompraPaqueteService {
         }
         if (ChronoUnit.DAYS.between(desde, hasta) > 400) {
             throw new IllegalArgumentException(
-                    "El periodo es demasiado largo: descarga como maximo un ano por vez");
+                    "El periodo es demasiado largo: descarga como máximo un año por vez");
         }
 
         List<Compra> compras = compraRepository.buscarEnPeriodo(
@@ -103,7 +103,7 @@ public class CompraPaqueteService {
 
         if (archivos.isEmpty()) {
             throw new RecursoNoEncontradoException(
-                    "No se pudo leer ningun archivo de ese periodo");
+                    "No se pudo leer ningún archivo de ese periodo");
         }
         return PaqueteZip.empaquetar(archivos);
     }

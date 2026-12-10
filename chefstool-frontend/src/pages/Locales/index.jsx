@@ -3,6 +3,7 @@ import { Loader2, MapPin, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 // Utils
+import { plural } from '@/lib/formato'
 import { activarLocal } from '@/lib/locales'
 import { esGestor } from '@/lib/permisos'
 
@@ -120,7 +121,9 @@ export default function Locales() {
       <Card>
         <CardHeader>
           <CardTitle>Tus locales</CardTitle>
-          <Badge>{cargando ? 'Cargando…' : `${locales.length} locales`}</Badge>
+          <Badge>
+            {cargando ? 'Cargando…' : plural(locales.length, 'local', 'locales')}
+          </Badge>
         </CardHeader>
         <CardContent className="px-0 pb-0">
           {!cargando && locales.length === 0 ? (

@@ -1,3 +1,4 @@
+// Vendors
 import { expect, test } from '@playwright/test'
 
 /** Ninguna pantalla debe arrastrar la página en horizontal (ni en móvil ni en tablet). */

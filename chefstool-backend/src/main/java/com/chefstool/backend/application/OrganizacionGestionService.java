@@ -35,6 +35,6 @@ public class OrganizacionGestionService {
     private Organizacion buscar() {
         return organizacionRepository
                 .findById(organizacionService.organizacionActual())
-                .orElseThrow(() -> new RecursoNoEncontradoException("Organizacion no encontrada"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Organización no encontrada"));
     }
 }

@@ -5,11 +5,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 
 // Utils
 import { descargarArchivo } from '@/lib/descargas'
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 import { COLUMNAS_COMPRAS } from './utils/columnas'
 
 // Enumerations
-import { TONO_ALERTA } from '@/constants/tonos'
+import { ETIQUETA_SEVERIDAD, TONO_ALERTA } from '@/constants/tonos'
 
 // Handlers
 import { api, listarTodo } from '@/lib/api'
@@ -172,7 +172,7 @@ export default function Compras() {
               >
                 <div className="flex items-center gap-2">
                   <Badge tone={TONO_ALERTA[alerta.severidad] ?? 'neutral'}>
-                    {alerta.severidad}
+                    {ETIQUETA_SEVERIDAD[alerta.severidad] ?? alerta.severidad}
                   </Badge>
                   <span>{alerta.mensaje}</span>
                 </div>
@@ -209,7 +209,9 @@ export default function Compras() {
               <Download className="size-4" />
               ZIP albaranes
             </Button>
-            <Badge>{cargando ? 'Cargando…' : `${datos.totalElementos} compras`}</Badge>
+            <Badge>
+              {cargando ? 'Cargando…' : plural(datos.totalElementos, 'compra', 'compras')}
+            </Badge>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

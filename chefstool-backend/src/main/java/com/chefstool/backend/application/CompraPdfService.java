@@ -47,12 +47,12 @@ public class CompraPdfService {
             float y = ALTO - MARGEN;
 
             try {
-                y = escribir(contenido, negrita, 18, MARGEN, y, "Albaran de compra");
+                y = escribir(contenido, negrita, 18, MARGEN, y, "Albarán de compra");
                 y -= 18;
                 y = escribir(contenido, normal, 10, MARGEN, y, "Proveedor: " + texto(compra.proveedorNombre()));
                 y -= 14;
                 String numero = compra.numeroDocumento() == null
-                        ? "sin numero"
+                        ? "sin número"
                         : compra.numeroDocumento();
                 y = escribir(contenido, normal, 10, MARGEN, y, "Documento: " + numero);
                 y -= 14;
@@ -71,7 +71,7 @@ public class CompraPdfService {
                         documento.addPage(pagina);
                         contenido = new PDPageContentStream(documento, pagina);
                         y = ALTO - MARGEN;
-                        y = escribir(contenido, negrita, 12, MARGEN, y, "Albaran de compra (continuacion)");
+                        y = escribir(contenido, negrita, 12, MARGEN, y, "Albarán de compra (continuación)");
                         y -= 20;
                         y = cabeceraTabla(contenido, negrita, y);
                     }
@@ -101,7 +101,7 @@ public class CompraPdfService {
                         MARGEN,
                         "Generado con Chefstool el "
                                 + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                                + ". El original del albaran se descarga desde la ficha del documento.");
+                                + ". El original del albarán se descarga desde la ficha del documento.");
             } finally {
                 contenido.close();
             }
@@ -120,7 +120,7 @@ public class CompraPdfService {
         contenido.lineTo(MARGEN + ANCHO_UTIL, y + 12);
         contenido.stroke();
 
-        escribir(contenido, negrita, 10, MARGEN, y, "Descripcion");
+        escribir(contenido, negrita, 10, MARGEN, y, "Descripción");
         escribir(contenido, negrita, 10, MARGEN + 250, y, "Cantidad");
         escribir(contenido, negrita, 10, MARGEN + 340, y, "Precio");
         escribir(contenido, negrita, 10, MARGEN + 420, y, "Importe");

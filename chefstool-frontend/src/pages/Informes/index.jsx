@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 // Utils
 import { descargarCsv, fechaArchivo } from '@/lib/csv'
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 import { tonoVariacion } from '@/lib/tonos'
 import { descargarXlsx } from '@/lib/xlsx'
 import { COLUMNAS_PROVEEDORES } from './utils/columnas'
@@ -79,7 +79,7 @@ export default function Informes() {
               {moneda(panel.gastoTotal)}
             </p>
             <p className="mt-1 text-xs text-muted">
-              {panel.comprasAnalizadas} compras analizadas
+              {plural(panel.comprasAnalizadas, 'compra analizada', 'compras analizadas')}
             </p>
           </CardContent>
         </Card>
@@ -111,7 +111,7 @@ export default function Informes() {
         <Card>
           <CardHeader>
             <CardTitle>Gasto por mes</CardTitle>
-            <Badge>{panel.gastoPorMes.length} meses</Badge>
+            <Badge>{plural(panel.gastoPorMes.length, 'mes', 'meses')}</Badge>
           </CardHeader>
           <CardContent>
             <Barras datos={panel.gastoPorMes} etiquetaVacia="Sin histórico." />
@@ -121,7 +121,9 @@ export default function Informes() {
         <Card>
           <CardHeader>
             <CardTitle>Gasto por proveedor</CardTitle>
-            <Badge>{panel.gastoPorProveedor.length} proveedores</Badge>
+            <Badge>
+              {plural(panel.gastoPorProveedor.length, 'proveedor', 'proveedores')}
+            </Badge>
           </CardHeader>
           <CardContent>
             <Barras
@@ -146,7 +148,7 @@ export default function Informes() {
                 })
               }
             />
-            <Badge>{proveedores.length} proveedores</Badge>
+            <Badge>{plural(proveedores.length, 'proveedor', 'proveedores')}</Badge>
           </div>
         </CardHeader>
         <CardContent className="px-0 pb-0">

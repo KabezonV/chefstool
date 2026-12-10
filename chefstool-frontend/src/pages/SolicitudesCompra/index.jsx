@@ -3,7 +3,7 @@ import { Check, Clock3, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
 // Utils
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 
 // Handlers
 import { api } from '@/lib/api'
@@ -194,7 +194,11 @@ export default function SolicitudesCompra() {
       <Card>
         <CardHeader>
           <CardTitle>Solicitudes de este local</CardTitle>
-          <Badge>{cargando ? 'Cargando…' : `${solicitudes.length} solicitudes`}</Badge>
+          <Badge>
+            {cargando
+              ? 'Cargando…'
+              : plural(solicitudes.length, 'solicitud', 'solicitudes')}
+          </Badge>
         </CardHeader>
         <CardContent className="space-y-3">
           {!cargando && !error && solicitudes.length === 0 && (

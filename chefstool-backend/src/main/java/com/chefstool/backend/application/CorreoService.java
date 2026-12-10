@@ -57,7 +57,7 @@ public class CorreoService {
             mensaje.setText(
                     "Este es un correo de prueba enviado desde Chefstool.\n"
                             + "Si lo estas leyendo, las alertas de precio y la recuperacion "
-                            + "de contrasena ya pueden salir por correo.");
+                            + "de contraseña ya pueden salir por correo.");
             mailSender.send(mensaje);
             return new ResultadoEnvio(true, destinatario, "Correo de prueba enviado");
         } catch (RuntimeException ex) {

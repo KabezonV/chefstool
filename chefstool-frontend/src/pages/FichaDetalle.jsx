@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
 // Utils
-import { moneda } from '@/lib/formato'
+import { moneda, plural } from '@/lib/formato'
 import { tonoMargen } from '@/lib/tonos'
 
 // Handlers
@@ -307,7 +307,7 @@ export default function FichaDetalle() {
       <Card>
         <CardHeader>
           <CardTitle>Ingredientes</CardTitle>
-          <Badge>{lineas.length} líneas</Badge>
+          <Badge>{plural(lineas.length, 'línea', 'líneas')}</Badge>
         </CardHeader>
         <CardContent className="space-y-3 px-0 pb-0">
           <div className="overflow-x-auto">

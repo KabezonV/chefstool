@@ -90,14 +90,14 @@ public class AuthController {
         // La respuesta es la misma exista o no la cuenta, para no revelar correos
         String token = recuperacionService.solicitar(peticion.email()).orElse(null);
         return new RecuperacionResponse(
-                "Si el correo esta registrado, recibiras un enlace para cambiar la contrasena",
+                "Si el correo está registrado, recibirás un enlace para cambiar la contraseña",
                 token);
     }
 
     @PostMapping("/restablecer")
     public Map<String, String> restablecer(@Valid @RequestBody RestablecerRequest peticion) {
         recuperacionService.restablecer(peticion.token(), peticion.password());
-        return Map.of("mensaje", "Contrasena actualizada. Ya puedes entrar.");
+        return Map.of("mensaje", "Contraseña actualizada. Ya puedes entrar.");
     }
 
     private String clave(HttpServletRequest peticion, String email) {

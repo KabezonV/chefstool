@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 // Utils
 import { descargarArchivo, mesEnCurso } from '@/lib/descargas'
-import { fechaCorta } from '@/lib/formato'
+import { fechaCorta, plural } from '@/lib/formato'
 import { COLUMNAS_DOCUMENTOS } from './utils/columnas'
 import { formatearConfianza } from './utils/confianza'
 
@@ -153,7 +153,11 @@ export default function Documentos() {
               onExcel={() => exportar(columnasExport, 'xlsx')}
               exportando={exportando}
             />
-            <Badge>{cargando ? 'Cargando…' : `${datos.totalElementos} documentos`}</Badge>
+            <Badge>
+              {cargando
+                ? 'Cargando…'
+                : plural(datos.totalElementos, 'documento', 'documentos')}
+            </Badge>
           </div>
         </CardHeader>
         <CardContent className="px-0 pb-0">
