@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 // Enumerations
 import { navItems } from '@/config/navigation'
 import { CLAVE_REFRESH, CLAVE_SESION } from '@/constants/claves'
+import { ETIQUETA_ROL } from '@/constants/roles'
 
 // Handlers
 import { api, guardarToken } from '@/lib/api'
@@ -112,31 +113,32 @@ export default function AppShell() {
             {navItems
               .filter(({ soloGestores }) => !soloGestores || esGestor(sesion?.rol))
               .map(({ to, label, icon: Icon }) => (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-center gap-2.5 rounded-full px-3.5 py-2 text-sm transition-colors',
-                      isActive
-                        ? 'bg-sidebar-active font-medium text-sidebar-foreground'
-                        : 'text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground',
-                    )
-                  }
-                >
-                  <Icon className="size-4 shrink-0" />
-                  {label}
-                </NavLink>
-              </li>
-            ))}
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        'flex items-center gap-2.5 rounded-full px-3.5 py-2 text-sm transition-colors',
+                        isActive
+                          ? 'bg-sidebar-active font-medium text-sidebar-foreground'
+                          : 'text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-foreground',
+                      )
+                    }
+                  >
+                    <Icon className="size-4 shrink-0" />
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
           </ul>
         </nav>
 
         <div className="border-t border-sidebar-active px-4 py-3">
           <p className="truncate text-sm font-medium">{sesion?.nombre ?? 'Invitado'}</p>
           <p className="truncate text-xs text-sidebar-muted">
-            {sesion?.organizacion ?? 'Sin organizacion'} · {sesion?.rol ?? ''}
+            {sesion?.organizacion ?? 'Sin organización'} ·{' '}
+            {ETIQUETA_ROL[sesion?.rol] ?? sesion?.rol ?? ''}
           </p>
           {locales.length > 0 && (
             <select

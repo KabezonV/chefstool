@@ -65,7 +65,7 @@ public class EquipoService {
                             .findByOrganizacionIdAndUsuarioId(organizacionId, usuario.get().getId())
                             .isPresent();
             if (yaEsMiembro) {
-                throw new IllegalArgumentException("Ese correo ya pertenece a la organizacion");
+                throw new IllegalArgumentException("Ese correo ya pertenece a la organización");
             }
 
             MiembroOrganizacion miembro = new MiembroOrganizacion();
@@ -132,7 +132,7 @@ public class EquipoService {
                 && !"propietario".equals(nuevoRol)
                 && miembroRepository.countByOrganizacionIdAndRol(organizacionId, "propietario") <= 1) {
             throw new IllegalArgumentException(
-                    "La organizacion necesita al menos un propietario");
+                    "La organización necesita al menos un propietario");
         }
 
         miembro.setRol(nuevoRol);

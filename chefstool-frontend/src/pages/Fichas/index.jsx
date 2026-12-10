@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 
 // Utils
-import { moneda } from '@/lib/formato'
+import { moneda, plural } from '@/lib/formato'
 import { tonoMargen } from '@/lib/tonos'
 import { COLUMNAS_FICHAS } from './utils/columnas'
 
@@ -75,7 +75,9 @@ export default function Fichas() {
               onExcel={() => exportar(columnasExport, 'xlsx')}
               exportando={exportando}
             />
-            <Badge>{cargando ? 'Cargando…' : `${datos.totalElementos} fichas`}</Badge>
+            <Badge>
+              {cargando ? 'Cargando…' : plural(datos.totalElementos, 'ficha', 'fichas')}
+            </Badge>
           </div>
         </CardHeader>
         <CardContent className="px-0 pb-0">

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 // Utils
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 
 describe('formato', () => {
   it('formatea importes en euros', () => {
@@ -21,5 +21,11 @@ describe('formato', () => {
 
   it('devuelve un guion si no hay fecha', () => {
     expect(fechaCorta(null)).toBe('—')
+  })
+
+  it('concuerda el singular y el plural', () => {
+    expect(plural(1, 'línea', 'líneas')).toBe('1 línea')
+    expect(plural(0, 'línea', 'líneas')).toBe('0 líneas')
+    expect(plural(6, 'línea', 'líneas')).toBe('6 líneas')
   })
 })

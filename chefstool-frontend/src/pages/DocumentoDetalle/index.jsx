@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 // Utils
 import { descargarArchivo } from '@/lib/descargas'
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 import { avisosDeImportes, ivaDe, lineasDescuadradas, tipoDeIva } from '@/lib/importes'
 import { importeCalculado, importeLinea, lineaVacia } from './utils/lineas'
 
@@ -592,7 +592,7 @@ export default function DocumentoDetalle() {
       <Card>
         <CardHeader>
           <CardTitle>Líneas del documento</CardTitle>
-          <Badge>{lineas.length} líneas</Badge>
+          <Badge>{plural(lineas.length, 'línea', 'líneas')}</Badge>
         </CardHeader>
         <CardContent className="space-y-3 px-0 pb-0">
           <div className="overflow-x-auto">

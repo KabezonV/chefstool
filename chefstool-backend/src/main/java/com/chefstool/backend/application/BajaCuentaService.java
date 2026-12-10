@@ -56,7 +56,7 @@ public class BajaCuentaService {
                         .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no existe"));
 
         if (password == null || !passwordEncoder.matches(password.trim(), usuario.getPasswordHash())) {
-            throw new CredencialesInvalidasException("La contrasena no es correcta");
+            throw new CredencialesInvalidasException("La contraseña no es correcta");
         }
 
         List<MiembroOrganizacion> pertenencias = miembroRepository.findByUsuarioId(usuarioId);
@@ -116,7 +116,7 @@ public class BajaCuentaService {
                     miembroRepository.countByOrganizacionIdAndRol(organizacionId, "propietario") > 1;
             if (hayOtraGente && !hayOtroPropietario) {
                 throw new ConflictoException(
-                        "Eres el unico propietario de una organizacion con mas personas. "
+                        "Eres el único propietario de una organización con más personas. "
                                 + "Nombra otro propietario antes de borrar tu cuenta.");
             }
         }

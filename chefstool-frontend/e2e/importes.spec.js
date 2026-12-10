@@ -1,3 +1,4 @@
+// Vendors
 import { expect, test } from '@playwright/test'
 import path from 'node:path'
 

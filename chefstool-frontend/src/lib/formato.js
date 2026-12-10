@@ -13,6 +13,11 @@ export function moneda(valor) {
   return eur.format(Number(valor ?? 0))
 }
 
+/** Cuenta con la concordancia correcta: `1 línea`, `2 líneas`. */
+export function plural(cantidad, singular, pluralForma) {
+  return `${cantidad} ${Number(cantidad) === 1 ? singular : pluralForma}`
+}
+
 export function fechaCorta(valor) {
   if (!valor) return '—'
   return fecha.format(new Date(valor))

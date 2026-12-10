@@ -1,5 +1,15 @@
-const CACHE = 'mermia-v1'
+const CACHE = 'mermia-v2'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest']
+
+// Ficheros sin hash: si cambia la marca, deben pedirse siempre a la red.
+function sinHash(pathname) {
+  return (
+    pathname === '/manifest.webmanifest' ||
+    pathname === '/favicon.svg' ||
+    pathname === '/apple-touch-icon.png' ||
+    pathname.startsWith('/icono-')
+  )
+}
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
@@ -27,6 +37,21 @@ self.addEventListener('fetch', (evento) => {
 
   // La API siempre va a red: nunca se sirven datos financieros cacheados.
   if (peticion.method !== 'GET' || url.pathname.startsWith('/api/')) {
+    return
+  }
+
+  // Iconos y manifest no llevan hash: red primero para que un cambio de marca se
+  // vea al instante y la caché solo actúe si no hay conexión.
+  if (sinHash(url.pathname)) {
+    evento.respondWith(
+      fetch(peticion)
+        .then((respuesta) => {
+          const copia = respuesta.clone()
+          caches.open(CACHE).then((cache) => cache.put(peticion, copia))
+          return respuesta
+        })
+        .catch(() => caches.match(peticion)),
+    )
     return
   }
 

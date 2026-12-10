@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 // Utils
-import { fechaCorta, moneda } from '@/lib/formato'
+import { fechaCorta, moneda, plural } from '@/lib/formato'
 
 // Handlers
 import { api } from '@/lib/api'
@@ -106,7 +106,7 @@ export default function ProductoDetalle() {
       <Card>
         <CardHeader>
           <CardTitle>Comparativa por proveedor</CardTitle>
-          <Badge>{datos.proveedores.length} proveedores</Badge>
+          <Badge>{plural(datos.proveedores.length, 'proveedor', 'proveedores')}</Badge>
         </CardHeader>
         <CardContent className="px-0 pb-0">
           {datos.proveedores.length === 0 ? (
@@ -172,7 +172,7 @@ export default function ProductoDetalle() {
         <Card>
           <CardHeader>
             <CardTitle>Evolución de precios</CardTitle>
-            <Badge>{datos.evolucion.length} registros</Badge>
+            <Badge>{plural(datos.evolucion.length, 'registro', 'registros')}</Badge>
           </CardHeader>
           <CardContent>
             <ul className="space-y-1.5 text-sm">

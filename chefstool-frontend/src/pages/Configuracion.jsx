@@ -6,6 +6,9 @@ import { useNavigate } from 'react-router-dom'
 // Utils
 import { esGestor } from '@/lib/permisos'
 
+// Enumerations
+import { ETIQUETA_ROL } from '@/constants/roles'
+
 // Handlers
 import { api } from '@/lib/api'
 
@@ -237,7 +240,7 @@ export default function Configuracion() {
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted">Rol</span>
-            <Badge>{sesion?.rol ?? '—'}</Badge>
+            <Badge>{ETIQUETA_ROL[sesion?.rol] ?? sesion?.rol ?? '—'}</Badge>
           </div>
         </CardContent>
       </Card>
@@ -293,7 +296,7 @@ export default function Configuracion() {
                 <div className="flex items-center gap-2">
                   <Button
                     type="submit"
-                    className="bg-danger text-white hover:bg-danger/90"
+                    className="bg-danger text-danger-foreground hover:bg-danger/90"
                     disabled={dandoBaja || !passwordBaja.trim()}
                   >
                     {dandoBaja ? <Loader2 className="size-4 animate-spin" /> : null}

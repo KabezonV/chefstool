@@ -2,7 +2,7 @@
 import { ShieldCheck } from 'lucide-react'
 
 // Utils
-import { fechaHora } from '@/lib/formato'
+import { fechaHora, plural } from '@/lib/formato'
 import { ACCIONES_AUDITORIA, ENTIDADES_AUDITORIA } from './utils/etiquetas'
 
 // Hooks
@@ -38,7 +38,11 @@ export default function Auditoria() {
       <Card>
         <CardHeader>
           <CardTitle>Actividad</CardTitle>
-          <Badge>{cargando ? 'Cargando…' : `${datos.totalElementos} movimientos`}</Badge>
+          <Badge>
+            {cargando
+              ? 'Cargando…'
+              : plural(datos.totalElementos, 'movimiento', 'movimientos')}
+          </Badge>
         </CardHeader>
         <CardContent className="px-0 pb-0">
           {!cargando && items.length === 0 ? (

@@ -142,7 +142,7 @@ public class AuthService {
                                 .orElseThrow(
                                         () ->
                                                 new RecursoNoEncontradoException(
-                                                        "Organizacion no encontrada"));
+                                                        "Organización no encontrada"));
                 rolEnPrimera = invitacion.getRol();
             }
         }
@@ -167,13 +167,13 @@ public class AuthService {
                         .orElseThrow(
                                 () ->
                                         new RecursoNoEncontradoException(
-                                                "El usuario no pertenece a ninguna organizacion"));
+                                                "El usuario no pertenece a ninguna organización"));
 
         Organizacion organizacion =
                 organizacionRepository
                         .findById(miembro.getOrganizacionId())
                         .orElseThrow(
-                                () -> new RecursoNoEncontradoException("Organizacion no encontrada"));
+                                () -> new RecursoNoEncontradoException("Organización no encontrada"));
 
         return sesion(usuario, organizacion, miembro.getRol());
     }
@@ -191,13 +191,13 @@ public class AuthService {
                         .orElseThrow(
                                 () ->
                                         new RecursoNoEncontradoException(
-                                                "El usuario no pertenece a ninguna organizacion"));
+                                                "El usuario no pertenece a ninguna organización"));
 
         Organizacion organizacion =
                 organizacionRepository
                         .findById(miembro.getOrganizacionId())
                         .orElseThrow(
-                                () -> new RecursoNoEncontradoException("Organizacion no encontrada"));
+                                () -> new RecursoNoEncontradoException("Organización no encontrada"));
 
         return sesion(usuario, organizacion, miembro.getRol());
     }

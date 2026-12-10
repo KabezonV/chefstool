@@ -67,7 +67,7 @@ public class DatosEjemploService {
                 .findByOrganizacionIdAndDeletedAtIsNullOrderByNombreAsc(organizacionId)
                 .isEmpty()) {
             throw new ConflictoException(
-                    "Esta organizacion ya tiene datos: vacia el catalogo antes de cargar el ejemplo");
+                    "Esta organización ya tiene datos: vacía el catálogo antes de cargar el ejemplo");
         }
 
         ProductoResponse tomate = producto("Tomate pera", "Verdura", "kg");
@@ -103,7 +103,7 @@ public class DatosEjemploService {
                 new EventoRequest("Boda Marina", hoy.plusDays(5), 120, hotel.id(), null));
         eventoService.crear(
                 new EventoRequest(
-                        "Menu del dia", hoy, 40, restaurante.id(), null));
+                        "Menú del día", hoy, 40, restaurante.id(), null));
 
         albaran(
                 frutas,
